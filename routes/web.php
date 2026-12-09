@@ -1,22 +1,29 @@
 <?php
 
-use App\Http\Controllers\SiswaController1;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\SiswaController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Home
+
+// Route untuk Admin
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+});
+
+// Route untuk Siswa
+Route::middleware(['auth', 'role:siswa'])->group(function () {
+    Route::get('/siswa/dashboard', [SiswaController::class, 'index'])->name('siswa.dashboard');
+});
+
 Route::get('/', function () {
-    return view('home');
+    return view('welcome');
 });
 
-// Halaman Data Siswa
-Route::get('/siswa', [SiswaController1::class, 'index']);
-
-// Halaman About
-Route::get('/about', function () {
-    return view('about');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// Halaman Kontak
-Route::get('/kontak', function () {
-    return view('kontak');
-});
+require __DIR__.'/auth.php';

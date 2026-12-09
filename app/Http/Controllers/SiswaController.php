@@ -8,6 +8,7 @@ class SiswaController extends Controller
 {
     public function index()
     {
+        return view('siswa.dashboard');
         // DATA SISWA
         $siswa = [
             [

@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -32,6 +33,13 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function dashboardRoute(): string
+    {
+        $route = $this->role === 'admin' ? 'admin.dashboard' : 'siswa.dashboard';
+
+        return route($route, absolute: false);
+    }
 
     /**
      * Get the attributes that should be cast.
